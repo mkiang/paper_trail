@@ -155,7 +155,8 @@ def register_sections_routes(app: Flask, deps: SectionsDeps) -> None:
         ]
 
         # Default sort: reverse-chronological by the normalized sort key.
-        # Uses the year+month+day key for publications and the
+        # Uses the year+month+day key for publications (an in-press paper
+        # keys YYYY9999 so it leads its year, 1.4.1) and the
         # end-date-dominant key for everything with a 'date' column.
         # Open-ended ranges ('MM/YYYY -') sort to the top of desc.
         def _sortkey(r):

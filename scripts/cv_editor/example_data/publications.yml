@@ -10,7 +10,8 @@
 #
 # Structure (top level): list of subsections. Each subsection holds an
 # `entries:` list. Subsections are author-ordered (YAML order) and entries
-# inside are auto-sorted reverse-chronologically by year → month → day.
+# inside are auto-sorted reverse-chronologically by year → month → day,
+# except that an entry with `pages: In press` leads its year.
 #
 # Citation render shape:
 #   <authors>. <title>. <journal>. <year [mon [day]][;vol(iss):pp]>.

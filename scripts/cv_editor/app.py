@@ -405,6 +405,31 @@ def create_app(data_dir=None, project_root=None) -> Flask:
         except Exception:
             return ""
 
+    def _contribution_terms() -> list[str]:
+        """meta.yml `contribution_terms`, normalized for the contributions
+        pre-fill (1.5.0): string items only, surrounding space and one trailing
+        period dropped, empties and repeats dropped (first occurrence wins).
+        `[]` on a missing key, a non-list, an empty body or any read error --
+        it NEVER raises, because the edit form
+        (including /meta/edit, the screen that repairs meta.yml) must render.
+        Read per request so a Meta-page edit applies without a restart."""
+        try:
+            _, meta = yaml_io.load(ROOT / "data" / "meta.yml")
+            raw = meta.get("contribution_terms") if isinstance(meta, dict) else None
+            if not isinstance(raw, list):
+                return []
+            out = []
+            for t in raw:
+                if isinstance(t, str):
+                    t = t.strip()
+                    if t.endswith("."):
+                        t = t[:-1].strip()
+                    if t and t not in out:
+                        out.append(t)
+            return out
+        except Exception:
+            return []
+
     def _form_payload(req, sch: dict) -> tuple[dict, dict]:
         """Pull form fields into (form_data, parse_errors). A JSON field
         whose hidden input is malformed yields a parse_errors entry so the
@@ -733,6 +758,7 @@ def create_app(data_dir=None, project_root=None) -> Flask:
             self_author_status=self_author_status,
             needs_contribution=needs_contribution,
             primary_note_types=notes_helpers.PRIMARY_NOTE_TYPES,
+            contribution_terms=_contribution_terms(),
             note_type_label=notes_helpers.NOTE_TYPE_LABEL,
             all_note_types=notes_helpers.NOTE_TYPES,
             disagreements=disagreements or {},
