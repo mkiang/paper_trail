@@ -425,7 +425,7 @@ def build_publications(data, target, audience, self_bold, flags) -> Section | No
             continue
         ents.sort(
             key=lambda e: sort_keys.year_month_sort_norm(
-                e.get("year"), e.get("month"), e.get("day")
+                e.get("year"), e.get("month"), e.get("day"), in_press=sort_keys.is_in_press(e)
             ),
             reverse=True,
         )

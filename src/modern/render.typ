@@ -374,17 +374,26 @@
   }
 }
 
+// Publication sort key: year desc, then in press first within its year,
+// then month -> day desc. An in-press paper (`pages: In press`, exact match)
+// has no month, so without the middle term it would count as month 0 and
+// sort below every dated paper of its year (fixed 1.4.1).
+#let pub-sort-key(e) = (
+  -e.year,
+  if e.at("pages", default: none) == "In press" { 0 } else { 1 },
+  -e.at("month", default: 0),
+  -e.at("day", default: 0),
+)
+
 // Publications: subsections (author-ordered) of entries (auto-sorted
-// by year -> month -> day desc). Reverse-numbered per subsection.
+// by pub-sort-key). Reverse-numbered per subsection.
 #let render-publications(data, mk) = {
   for sub in data {
     let sub-audiences = sub.at("audiences", default: ())
     let sub-hide-from = sub.at("hide-from", default: ())
     let entries = sub.entries.filter(e => entry-visible(
       e, sub-audiences: sub-audiences, sub-hide-from: sub-hide-from,
-    )).sorted(key: e => (
-      -e.year, -e.at("month", default: 0), -e.at("day", default: 0),
-    ))
+    )).sorted(key: pub-sort-key)
     if entries.len() == 0 { continue }
 
     subsection(sub.subsection)

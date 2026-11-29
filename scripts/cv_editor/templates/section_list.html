@@ -149,6 +149,9 @@
         {% elif col in ('doi', 'preprint_doi', 'pmid', 'pmcid') and r[col] %}
           {% set _id_link = r[col]|id_url(col) %}
           {% if _id_link %}<a class="id-link" href="{{ _id_link }}" target="_blank" rel="noopener noreferrer">{{ r[col] }}</a>{% else %}{{ r[col] }}{% endif %}
+        {% elif col == 'year' and r.in_press %}
+          {# 1.4.1: an in-press paper keys as YYYY9999 so it leads its year; say "in press", never "99". #}
+          {{ r[col] }}<span class="muted sort-sub" title="In press: listed first within its year"> · in press</span>
         {% elif col == 'year' and r.sort_values and r.sort_values.year and r.sort_values.year[4:6] != '00' %}
           {# V17-D U-H3: surface the month used for sub-sort so within-year ordering is legible. #}
           {{ r[col] }}<span class="muted sort-sub" title="Sorted by year, then month/day"> · {{ r.sort_values.year[4:6] }}</span>

@@ -158,7 +158,7 @@ PUBLICATIONS = {
             "name": "pages",
             "type": "text",
             "label": "Pages",
-            "placeholder": "e.g., 300-12 or e069008 or 776-778",
+            "placeholder": "e.g., 300-12 or e069008 or 776-778; In press sorts first in its year",
         },
         {
             "name": "doi",
