@@ -266,6 +266,7 @@
 {
   "section_key": {{ section_key | tojson }},
   "primary_note_types": {{ primary_note_types | tojson }},
+  "contribution_terms": {{ (contribution_terms or []) | tojson }},
   "all_note_types": {{ all_note_types | tojson }},
   "note_type_label": {{ note_type_label | tojson }},
   "tracker_hosts": {{ tracker_hosts | tojson }},

@@ -639,6 +639,23 @@ META = {
             "label": "Section order (one per line)",
             "placeholder": "e.g., education, appointments, publications, ...",
         },
+        {
+            # 1.5.0. The owner's contribution vocabulary, in order. A new
+            # `contributions` note is pre-filled with every term ("Term. Term.")
+            # and the owner deletes what does not apply. Deliberately neither
+            # `required` nor `renderer_required`: empty means ABSENT, and absent
+            # means the editor keeps its built-in CRediT default. Read per
+            # request by app._contribution_terms, so an edit here takes effect
+            # on the next edit-form load without a restart.
+            "name": "contribution_terms",
+            "type": "string_list",
+            "label": "Contribution terms (pre-fill order)",
+            "placeholder": (
+                "One term per row, in the order contribution notes should list them. "
+                "A new contributions note is pre-filled with all of them; delete what "
+                "does not apply. Leave empty for the default CRediT list."
+            ),
+        },
     ],
 }
 

@@ -7,6 +7,7 @@
  *   {
  *     section_key:       "publications" | ...,
  *     primary_note_types: [...],
+ *     contribution_terms: [...],      // Meta-page terms for the contributions pre-fill (1.5.0)
  *     all_note_types:     [...],
  *     note_type_label:    {type: label, ...},
  *     author_forms:       [...],      // optional (publications only)
@@ -50,18 +51,22 @@
     response: "Citation: full bibliographic string of the author response. (legacy type)",
     media: "Add each outlet by name. URL and 'hide outlet' are optional per outlet.",
     editorial: "Free text describing the editorial-board pick or similar honor. (legacy type)",
-    contributions: "Free text describing this paper's authorship contributions. Default template (CRediT taxonomy) auto-fills on type select — delete what doesn't apply.",
+    contributions: "Free text describing this paper's authorship contributions. A template auto-fills on type select (your Contribution terms from the Meta page, or the CRediT list if none are set) — delete what doesn't apply.",
     note: "Free text — generic note rendered as a sub-bullet.",
   };
-  // Default CRediT-taxonomy template prefilled when a note becomes
-  // type=contributions with an empty body. User deletes the items
-  // that don't apply.
-  const CONTRIBUTIONS_DEFAULT = (
-    "Conceptualization; methodology; data curation; formal analysis; "
-    + "investigation; software; validation; visualization; "
-    + "writing --- original draft; writing --- review and editing; "
-    + "supervision; project administration; funding acquisition."
-  );
+  // Template prefilled when a note becomes type=contributions with an empty
+  // body; the user deletes the items that don't apply. 1.5.0: the owner's
+  // Contribution terms (meta.yml, Meta page) when set, each ending in one
+  // period, joined by a space; otherwise the built-in CRediT list, unchanged.
+  const CONTRIBUTION_TERMS = Array.isArray(DATA.contribution_terms) ? DATA.contribution_terms : [];
+  const CONTRIBUTIONS_DEFAULT = CONTRIBUTION_TERMS.length
+    ? CONTRIBUTION_TERMS.map(t => t + ".").join(" ")
+    : (
+      "Conceptualization; methodology; data curation; formal analysis; "
+      + "investigation; software; validation; visualization; "
+      + "writing --- original draft; writing --- review and editing; "
+      + "supervision; project administration; funding acquisition."
+    );
 
   function dropdownTypes(currentType) {
     const opts = PRIMARY_TYPES.slice();

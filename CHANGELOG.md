@@ -3,6 +3,23 @@
 All notable changes to this project are documented here. This project adheres
 to [Semantic Versioning](https://semver.org/).
 
+## 1.5.0
+
+Your own contribution vocabulary can pre-fill new contribution notes.
+
+### Added
+
+- **`contribution_terms` on the Meta page.** An ordered list (the same
+  add / remove / move-up-down editor as Address). When a note's type becomes
+  `contributions` with an empty body, the edit form pre-fills every term in
+  order (`Term. Term. Term.`) and you delete what does not apply. Terms are
+  normalized on read (string items only; surrounding space and one trailing
+  period dropped; empties and repeats dropped, first occurrence wins) and read on every edit-form load, so a
+  Meta-page change applies without a restart.
+- With no list set (or an empty one), the editor keeps its built-in CRediT
+  template, byte-unchanged, so existing installs see no difference. An empty
+  list on the Meta page is saved as an absent key.
+
 ## 1.4.1
 
 In-press papers lead their year.
