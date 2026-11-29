@@ -30,8 +30,10 @@ publication, copy an existing entry block in `data/publications.yml`.
 
 paper_trail ships a local Flask editor for structured editing — CRUD for every
 section, citation import (BibTeX / NLM-Vancouver / DOI / PMID), a live build
-console, QC checks against PubMed/Crossref, PubMed sync, citation counts, and
-Markdown/HTML export.
+console, QC checks against PubMed/Crossref, PubMed sync, citation counts,
+Markdown/HTML export, and an optional contribution-note template: list your
+terms under **Contribution terms** on the Meta page and a new `contributions`
+note is pre-filled with them, in order.
 
 ```sh
 make install        # editable install + dev tooling into .venv
