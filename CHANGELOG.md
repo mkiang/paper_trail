@@ -3,6 +3,23 @@
 All notable changes to this project are documented here. This project adheres
 to [Semantic Versioning](https://semver.org/).
 
+## 1.4.1
+
+In-press papers lead their year.
+
+### Fixed
+
+- **In-press publications sorted below the dated papers of their year.** A
+  publication whose `pages` is exactly `In press` (case-sensitive) usually has
+  a year but no month, so the `(year, month, day)` key counted it as month 0.
+  It now sorts first within its year, and still below the next year, in all
+  three places that ordered publications: the editor's list view (where the
+  year cell now reads `YYYY · in press`), the Markdown/HTML export, and the
+  `modern` template (new `pub-sort-key` in `src/modern/render.typ`). In Python
+  the predicate is `sort_keys.is_in_press`, and `year_month_sort_norm` takes a
+  keyword-only `in_press=` that defaults to the old behaviour, so existing
+  callers are unchanged.
+
 ## 1.4.0
 
 A variant can now print the dated footer on page 1.

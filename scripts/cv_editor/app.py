@@ -519,9 +519,15 @@ def create_app(data_dir=None, project_root=None) -> Flask:
         sort_values = {}
         if "date" in list_cols:
             sort_values["date"] = sort_keys.date_sort_norm(entry.get("date"))
+        # In press leads its year (sort_keys.is_in_press; same predicate as
+        # the Typst templates), and the year cell says so instead of a month.
+        row["in_press"] = "year" in list_cols and sort_keys.is_in_press(entry)
         if "year" in list_cols:
             sort_values["year"] = sort_keys.year_month_sort_norm(
-                entry.get("year"), entry.get("month"), entry.get("day")
+                entry.get("year"),
+                entry.get("month"),
+                entry.get("day"),
+                in_press=row["in_press"],
             )
         row["sort_values"] = sort_values
         # Date-conditional render feature: flag an entry that is hidden until a
