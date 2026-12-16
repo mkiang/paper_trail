@@ -101,6 +101,27 @@ _HOSTED_PDF_FIELD = {
     "label": "Hosted paper PDF path (website)",
     "placeholder": "site-root-relative, e.g. papers/my_paper.pdf",
 }
+# The paper's supplement or appendix, hosted beside `paper_pdf`. Declared (1.6.0)
+# so a publications save that MOVES the entry keeps it: that branch rebuilds the
+# entry from declared fields only, so an undeclared key is silently dropped.
+_HOSTED_SUPPLEMENT_FIELD = {
+    "name": "supplement_pdf",
+    "type": "text",
+    "label": "Hosted appendix PDF path (website)",
+    "placeholder": "site-root-relative, e.g. papers/my_paper_supp.pdf",
+}
+# The DOI of the paper's preprint (medRxiv, arXiv, SSRN, ...), for a website
+# preprint link. Same reason for declaring it (1.6.0). Once declared, the view
+# page shows it through the doi.org branch `entry_view.html` already had for it.
+# The pattern is stricter than `doi`'s (a whole bare DOI, no spaces), matching
+# what a site exporter accepts, so the editor cannot save a value a sync rejects.
+_PREPRINT_DOI_FIELD = {
+    "name": "preprint_doi",
+    "type": "text",
+    "regex": r"^10\.\d{4,9}/\S+$",
+    "label": "Preprint DOI (website)",
+    "placeholder": "10.NNNN/... of this paper's preprint",
+}
 # Topic tags. Reuses `audiences_set` deliberately rather than adding a type: every
 # site of that type is generic over `name`/`choices`, and everything SEMANTIC about
 # audiences keys on the field NAME, so a differently-named field of the same type
@@ -167,6 +188,7 @@ PUBLICATIONS = {
             "label": "DOI",
             "placeholder": "10.NNNN/...",
         },
+        _PREPRINT_DOI_FIELD,
         {
             "name": "epub_date",
             "type": "text",
@@ -197,6 +219,7 @@ PUBLICATIONS = {
         {"name": "notes", "type": "typed_notes", "label": "Notes"},
         _WEB_FIELD,
         _HOSTED_PDF_FIELD,
+        _HOSTED_SUPPLEMENT_FIELD,
         _TAGS_FIELD,
         _HIGHLIGHTED_FIELD,
     ],
