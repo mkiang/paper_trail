@@ -224,7 +224,13 @@ def check_file(section_key: str, path: Path) -> list[Issue]:
                 continue
             ftype = f["type"]
             # Unescaped `$` in a markup field opens Typst math mode -> build break.
-            if ftype in _MARKUP_FIELD_TYPES and isinstance(v, str) and _BARE_DOLLAR.search(v):
+            # `website_only` text fields (schemas.py) never reach a template.
+            if (
+                ftype in _MARKUP_FIELD_TYPES
+                and not f.get("website_only")
+                and isinstance(v, str)
+                and _BARE_DOLLAR.search(v)
+            ):
                 add(ERROR, fname, r"unescaped '$' opens Typst math mode — write '\$'")
             # Same build-breaker, one level down. `meta.address` moved from
             # `textarea` to `string_list` in 1.3.0 and would otherwise have

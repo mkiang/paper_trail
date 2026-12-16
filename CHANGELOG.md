@@ -3,6 +3,32 @@
 All notable changes to this project are documented here. This project adheres
 to [Semantic Versioning](https://semver.org/).
 
+## 1.7.0
+
+A hand-filled companion link on publications.
+
+### Added
+
+- **`companion_url`** and **`companion_label`**: a companion site or web app for the
+  paper (an interactive explorer, a dashboard), right after `supplement_pdf`. The URL
+  must be a whole `http(s)://` address; the label is optional, and a site exporter is
+  expected to show "Web app" when it is blank. Filled by hand, never derived; inert in
+  every template. Both survive a move to another subsection, like the 1.6.0 fields.
+  Like `paper_pdf`, the label is one of the fields global find-and-replace can change;
+  the URL is not (it has a pattern).
+
+### Fixed
+
+- **The data check reported a `$` in a website-only field as a Typst build-breaker.**
+  `paper_pdf`, `supplement_pdf`, `preprint_doi`, the two companion fields and talks'
+  `slides` are never rendered by any template, so they now carry `"website_only": True`
+  in the schema and the bare-`$` scan skips them. Rendered fields are scanned as before.
+
+### Upgrading
+
+- Reload any edit tab you opened before upgrading. A form rendered by 1.6.0 has no
+  companion inputs, so saving it under 1.7.0 clears stored values.
+
 ## 1.6.0
 
 Two website fields on publications survive a move to another subsection.
