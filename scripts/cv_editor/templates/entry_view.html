@@ -149,7 +149,8 @@
         {% else %}
           <code>{{ v }}</code>
         {% endif %}
-        {% if capabilities.altmetric and f.name in ('doi', 'preprint_doi') and section_key == 'publications' %}
+        {# One Altmetric link per entry: beside the DOI, or beside the preprint DOI only when there is no DOI (1.6.0). #}
+        {% if capabilities.altmetric and section_key == 'publications' and (f.name == 'doi' or (f.name == 'preprint_doi' and not entry.get('doi'))) %}
           {% set _am_link = entry.get('title') | altmetric_url %}
           {% if _am_link %}
           &nbsp;<a class="altmetric-link" href="{{ _am_link }}" target="_blank" rel="noopener noreferrer"

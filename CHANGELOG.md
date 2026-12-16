@@ -3,6 +3,37 @@
 All notable changes to this project are documented here. This project adheres
 to [Semantic Versioning](https://semver.org/).
 
+## 1.6.0
+
+Two website fields on publications survive a move to another subsection.
+
+### Added
+
+- **`supplement_pdf`**: the hosted path of a paper's supplement or appendix,
+  right after `paper_pdf` and shaped like it (plain text, site-root-relative,
+  e.g. `papers/my_paper_supp.pdf`). Inert in every template. Like `paper_pdf`,
+  it is one of the fields global find-and-replace can change.
+- **`preprint_doi`**: the DOI of the paper's preprint, right after `doi`. It
+  must be a whole bare DOI (`^10\.\d{4,9}/\S+$`, stricter than `doi`'s
+  prefix check), so the editor cannot save a value a site exporter would
+  refuse. The edit form gains an input for it, and the view page now shows it
+  as a doi.org link. Inert in every template.
+- The view page shows one "View on Altmetric" link per publication: beside the
+  DOI, or beside the preprint DOI when there is no DOI.
+
+### Fixed
+
+- **A save that moves a publication to another subsection, or promotes a
+  preprint, dropped any key the schema did not declare.** Both paths rebuild
+  the entry from the declared fields only, so a `preprint_doi` written by hand
+  or by a script disappeared. Declaring both fields closes it for them; other
+  undeclared keys are still dropped there, as before.
+
+### Upgrading
+
+- Reload any edit tab you opened before upgrading. A form rendered by 1.5.0 has
+  no `preprint_doi` input, so saving it under 1.6.0 clears a stored value.
+
 ## 1.5.0
 
 Your own contribution vocabulary can pre-fill new contribution notes.
