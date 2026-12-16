@@ -81,7 +81,9 @@ _HIGHLIGHTED_FIELD = {
     "label": "Hidden by default (gated by --input show_highlighted=true)",
 }
 # Website-export fields (read only by an external site exporter; inert in the
-# Typst renderer). `web` is a select (NOT a bool: a bool deletes the key when
+# Typst renderer). Text fields of this kind carry `"website_only": True` (1.7.0), which
+# exempts them from data_check's bare-`$` build-breaker scan: no template evaluates
+# them, so a `$` in a URL is just a character. `web` is a select (NOT a bool: a bool deletes the key when
 # unchecked, so it can't express "force hide" — only "force show" / unset).
 _WEB_FIELD = {
     "name": "web",
@@ -92,12 +94,14 @@ _WEB_FIELD = {
 _SLIDES_FIELD = {
     "name": "slides",
     "type": "text",
+    "website_only": True,
     "label": "Slides URL/path (website)",
     "placeholder": "site-root-relative, e.g. talks/my_talk.pdf",
 }
 _HOSTED_PDF_FIELD = {
     "name": "paper_pdf",
     "type": "text",
+    "website_only": True,
     "label": "Hosted paper PDF path (website)",
     "placeholder": "site-root-relative, e.g. papers/my_paper.pdf",
 }
@@ -107,8 +111,28 @@ _HOSTED_PDF_FIELD = {
 _HOSTED_SUPPLEMENT_FIELD = {
     "name": "supplement_pdf",
     "type": "text",
+    "website_only": True,
     "label": "Hosted appendix PDF path (website)",
     "placeholder": "site-root-relative, e.g. papers/my_paper_supp.pdf",
+}
+# A companion site or web app for the paper (an interactive explorer, a dashboard),
+# for a website chip. Filled by hand, never derived (1.7.0). The label is optional;
+# a site exporter shows "Web app" when it is blank. Declared for the same reason as
+# the two fields around it: a save that moves the entry keeps only declared fields.
+_COMPANION_URL_FIELD = {
+    "name": "companion_url",
+    "type": "text",
+    "website_only": True,
+    "regex": r"^https?://\S+$",
+    "label": "Companion site / web app URL (website)",
+    "placeholder": "https://... (a chip beside the paper on the website)",
+}
+_COMPANION_LABEL_FIELD = {
+    "name": "companion_label",
+    "type": "text",
+    "website_only": True,
+    "label": "Companion chip label (website; blank = Web app)",
+    "placeholder": "Web app",
 }
 # The DOI of the paper's preprint (medRxiv, arXiv, SSRN, ...), for a website
 # preprint link. Same reason for declaring it (1.6.0). Once declared, the view
@@ -118,6 +142,7 @@ _HOSTED_SUPPLEMENT_FIELD = {
 _PREPRINT_DOI_FIELD = {
     "name": "preprint_doi",
     "type": "text",
+    "website_only": True,
     "regex": r"^10\.\d{4,9}/\S+$",
     "label": "Preprint DOI (website)",
     "placeholder": "10.NNNN/... of this paper's preprint",
@@ -220,6 +245,8 @@ PUBLICATIONS = {
         _WEB_FIELD,
         _HOSTED_PDF_FIELD,
         _HOSTED_SUPPLEMENT_FIELD,
+        _COMPANION_URL_FIELD,
+        _COMPANION_LABEL_FIELD,
         _TAGS_FIELD,
         _HIGHLIGHTED_FIELD,
     ],
